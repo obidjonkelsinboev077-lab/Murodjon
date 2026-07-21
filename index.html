@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Папа!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PAGE 1: TITLE PAGE -->
+    <div class="page page-1 active">
+        <div class="title-content">
+            <div class="stars-background"></div>
+            <h1 class="title-main animate-fade-in">🎉 С Днем Рождения, папа! 🎉</h1>
+            <p class="title-subtitle animate-fade-in" style="animation-delay: 0.5s;">Перед тем как открыть подарок,<br>ответь на 5 простых вопросов ❤️</p>
+            <button class="btn btn-start animate-fade-in" style="animation-delay: 1s;">Начать</button>
+        </div>
+        <div class="confetti-static"></div>
+    </div>
+
+    <!-- PAGE 2: QUIZ -->
+    <div class="page page-quiz">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2 class="quiz-title">Викторина для папы</h2>
+                <div class="quiz-progress">
+                    <span class="progress-current">1</span> / <span class="progress-total">5</span>
+                </div>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="quiz-question" data-question="1">
+                <div class="question-number">Вопрос 1 из 5</div>
+                <h3 class="question-text">Когда родился твой сын Обиджон?</h3>
+                <div class="answers-grid">
+                    <button class="answer-btn" data-correct="true">20.12.2009 ✅</button>
+                    <button class="answer-btn" data-correct="false">15.02.2010</button>
+                    <button class="answer-btn" data-correct="false">18.11.2008</button>
+                    <button class="answer-btn" data-correct="false">01.01.2011</button>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-question" data-question="2" style="display: none;">
+                <div class="question-number">Вопрос 2 из 5</div>
+                <h3 class="question-text">Где Обиджон праздновал свой последний день рождения?</h3>
+                <div class="answers-grid">
+                    <button class="answer-btn" data-correct="false">Дома</button>
+                    <button class="answer-btn" data-correct="false">В ресторане</button>
+                    <button class="answer-btn" data-correct="true">В кинотеатре ✅</button>
+                    <button class="answer-btn" data-correct="false">В парке</button>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-question" data-question="3" style="display: none;">
+                <div class="question-number">Вопрос 3 из 5</div>
+                <h3 class="question-text">Ты любишь свою жену? ❤️</h3>
+                <div class="answers-grid yes-no">
+                    <button class="answer-btn btn-yes" data-correct="true">ДА ✅</button>
+                    <button class="answer-btn btn-no" data-correct="false">НЕТ</button>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-question" data-question="4" style="display: none;">
+                <div class="question-number">Вопрос 4 из 5</div>
+                <h3 class="question-text">Почему Обиджон изучает IT?</h3>
+                <div class="answers-grid">
+                    <button class="answer-btn" data-correct="false">Просто так</button>
+                    <button class="answer-btn" data-correct="true">Ради будущего ✅</button>
+                    <button class="answer-btn" data-correct="false">Для удовольствия</button>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-question" data-question="5" style="display: none;">
+                <div class="question-number">Вопрос 5 из 5</div>
+                <h3 class="question-text">Ты гордишься своим сыном?</h3>
+                <div class="answers-grid yes-no">
+                    <button class="answer-btn" data-correct="true">ДА ✅</button>
+                    <button class="answer-btn" data-correct="false">НЕТ</button>
+                </div>
+            </div>
+
+            <div class="error-message" style="display: none;">
+                <p class="shake-animation">Попробуй еще 😊</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ERROR POPUP -->
+    <div class="error-popup" style="display: none;">
+        <div class="error-content">
+            <div class="error-icon">❌</div>
+            <h3>Ошибка</h3>
+            <p>Твой сын каждый день работает над собой,<br>чтобы стать человеком,<br>которым можно гордиться.</p>
+            <button class="btn btn-close-error">Понял</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: WIN PAGE -->
+    <div class="page page-win" style="display: none;">
+        <div class="win-container">
+            <div class="confetti-falling"></div>
+            <div class="emoji-large animate-bounce">🎉</div>
+            <h2 class="win-title">Поздравляем,<br>Муроджон!</h2>
+            <p class="win-subtitle">Ты прошел викторину!</p>
+            <p class="win-text">Теперь тебя ждет подарок ❤️</p>
+            
+            <div class="gift-box-container">
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-box-top"></div>
+                    <div class="gift-box-front">
+                        <div class="gift-ribbon vertical"></div>
+                        <div class="gift-ribbon horizontal"></div>
+                    </div>
+                    <div class="gift-bow"></div>
+                </div>
+            </div>
+            
+            <p class="gift-instruction">Нажми на подарок 3 раза.</p>
+            <p class="click-counter" id="clickCounter" style="color: #d4af37;">Кликов: 0/3</p>
+        </div>
+    </div>
+
+    <!-- PAGE 4: LETTER -->
+    <div class="page page-letter" style="display: none;">
+        <div class="letter-container">
+            <div class="letter-paper">
+                <div class="letter-content">
+                    <p>Дорогой папа,</p>
+                    
+                    <p>Сегодня твой день рождения – день, который дарован тебе судьбой, и я хочу посвятить его тебе целиком. Я сидел за компьютером и думал, что написать, как выразить словами все то, что я чувствую к тебе.</p>
+
+                    <p>Первое, что я хочу сказать – спасибо. Спасибо за все те жертвы, которые ты принес ради нас. За каждый день работы, за каждый час, когда ты думал не о себе, а о том, как обеспечить нашу семью. Я понимаю это сейчас намного лучше, чем когда был маленьким.</p>
+
+                    <p>Ты всегда был примером для меня – примером силы, упорства и чести. Ты никогда не жаловался, не сдавался, даже когда было тяжело. И я благодарен судьбе за то, что именно ты – мой отец. Без тебя я не был бы тем, кто я есть сейчас.</p>
+
+                    <p>Папа, я видел, как ты любишь маму, как ты заботишься о семье, как ты стараешься быть лучше каждый день. Это научило меня, что значит быть настоящим человеком. И сейчас, когда я работаю над своим будущим, я делаю это не только для себя, но и для того, чтобы рано или поздно я смог сказать тебе: "Спасибо, папа, за все, что ты мне дал".</p>
+
+                    <p>Я желаю тебе крепкого здоровья – самого дорогого, что есть у человека. Я желаю тебе счастья в каждом дне, улыбок и радости, которые светят в твоих глазах. Пусть каждый год приносит тебе новые хорошие моменты, пусть ты будешь рядом с нами как можно дольше, пусть все твои мечты и желания сбываются.</p>
+
+                    <p>Долгих лет жизни, папа. Долгих, здоровых, счастливых лет. И пусть в конце этой долгой жизни ты сможешь сказать, что ты прожил достойно, и что твой сын ты учил хорошему.</p>
+
+                    <p>С любовью,<br>твой сын Обиджон ❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: PHOTO GALLERY -->
+    <div class="page page-gallery" style="display: none;">
+        <div class="gallery-container">
+            <h2 class="gallery-title">Наши прекрасные моменты</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/photo1.jpg" alt="Фото 1">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/photo2.jpg" alt="Фото 2">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/photo3.jpg" alt="Фото 3">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/photo4.jpg" alt="Фото 4">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/photo5.jpg" alt="Фото 5">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/photo6.jpg" alt="Фото 6">
+                    <div class="gallery-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: BIRTHDAY PAGE -->
+    <div class="page page-birthday" style="display: none;">
+        <div class="birthday-container">
+            <div class="birthday-emoji">🎂</div>
+            <h1 class="birthday-title">С Днем Рождения,<br>Папа!</h1>
+            <p class="birthday-date">22 июля</p>
+            <p class="birthday-year">1986</p>
+            <p class="birthday-wishes">Желаю тебе крепкого здоровья,<br>счастья,<br>долгих лет жизни,<br>и чтобы каждый день приносил радость.</p>
+        </div>
+    </div>
+
+    <!-- PAGE 7: FINAL PAGE -->
+    <div class="page page-final" style="display: none;">
+        <div class="final-container">
+            <button class="btn btn-final">❤️ Это для тебя, мой дорогой папа ❤️</button>
+            <div class="hearts-container"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BUTTONS -->
+    <div class="nav-buttons">
+        <button class="btn-nav btn-prev" style="display: none;">← Назад</button>
+        <button class="btn-nav btn-next" style="display: none;">Далее →</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
